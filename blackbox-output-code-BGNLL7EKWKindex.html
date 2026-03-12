@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raja Mahal | The Royal Dining Experience</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --royal-gold: #d4af37;
+            --royal-red: #800000;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --text-dark: #333;
+            --text-light: #fff;
+            --font-heading: 'Playfair Display', serif; /* Elegant font */
+            --font-body: 'Poppins', sans-serif; /* Clean font */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--royal-red);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--royal-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--royal-gold);
+        }
+
+        .btn-book {
+            background-color: var(--royal-red);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--royal-gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .hero span {
+            color: var(--royal-gold);
+            font-weight: bold;
+        }
+
+        /* --- ABOUT & CAPACITY SECTION --- */
+        .section {
+            padding: 5rem 10%;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background-color: var(--royal-gold);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .highlight-box h3 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            background-color: #fff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--royal-red);
+        }
+
+        .cuisine-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cuisine-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--royal-red);
+            background: transparent;
+            color: var(--royal-red);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 20px;
+        }
+
+        .cuisine-btn.active {
+            background: var(--royal-red);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--light-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-content h3 {
+            color: var(--royal-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            background-color: var(--royal-gold);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* --- RESERVATION SECTION --- */
+        .reservation {
+            background-color: var(--dark-bg);
+            color: white;
+            text-align: center;
+        }
+
+        .reservation h2 {
+            color: var(--royal-gold);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--royal-gold);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .btn-submit {
+            background-color: var(--royal-gold);
+            color: var(--dark-bg);
+            padding: 1rem 2rem;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 2rem;
+            border-top: 5px solid var(--royal-gold);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background-color: #fff;
+                width: 100%;
+                text-align: center;
+                padding: 2rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+    <!-- Importing Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">Raja Mahal</div>
+        <div class="menu-toggle" id="mobile-menu">
+            ☰
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#reservation" class="btn-book">Book Table</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero">
+        <h1>Welcome to Raja Mahal</h1>
+        <p>Experience the Grandeur of <span>1000+ Seating</span> Capacity</p>
+        <p>Authentic Panjabi, Telangana, Chinese, & Seafood</p>
+        <a href="#menu" class="btn-book" style="background-color: var(--royal-gold); color: black;">View Menu</a>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1074&q=80" alt="Restaurant Interior" style="width: 100%; border-radius: 10px;">
+            </div>
+            <div class="about-text">
+                <h2>The Royal Tradition</h2>
+                <p>Raja Mahal is not just a restaurant; it is a destination. We pride ourselves on serving the finest blend of cuisines under one roof. From the spicy curries of Telangana to the rich gravies of North India, our chefs bring authentic flavors to your plate.</p>
+                
+                <div class="highlight-box">
+                    <h3>1000+ Seating</h3>
+                    <p>Our massive banquet hall is perfect for weddings, corporate events, and large family gatherings.</p>
+                    <p style="margin-top: 10px; font-weight: bold;">👨‍👩‍👧‍👦 Separate Family Section Available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section id="menu" class="section menu-section">
+        <h2 class="section-title">Our Culinary Delights</h2>
+        
+        <div class="cuisine-tabs">
+            <button class="cuisine-btn active">All</button>
+            <button class="cuisine-btn">North Indian</button>
+            <button class="cuisine-btn">Telangana</button>
+            <button class="cuisine-btn">Seafood</button>
+            <button class="cuisine-btn">Chinese</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Item 1 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Paneer" class="menu-img">
+                <div class="menu-content">
+                    <h3>Paneer Tikka Masala</h3>
+                    <span class="tag">North Indian</span> <span class="tag">Veg</span>
+                    <p>Grilled cottage cheese cubes in a rich, creamy tomato gravy.</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Curry" class="menu-img">
+                <div class="menu-content">
+                    <h3>Hyderabadi Biryani</h3>
+                    <span class="tag">Telangana</span> <span class="tag">Non-Veg</span>
+                    <p>Aromatic basmati rice cooked with marinated meat and saffron.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Seafood" class="menu-img">
+                <div class="menu-content">
+                    <h3>Andhra Fish Curry</h3>
+                    <span class="tag">Telangana</span> <span class="tag">Seafood</span>
+                    <p>Fresh river fish cooked in a spicy tamarind and coconut gravy.</p>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chinese" class="menu-img">
+                <div class="menu-content">
+                    <h3>Chili Chicken</h3>
+                    <span class="tag">Chinese</span> <span class="tag">Non-Veg</span>
+                    <p>Stir-fried chicken with bell peppers, onions, and soy sauce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-
